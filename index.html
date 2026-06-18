@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Employee Management</title>
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Employee Management System</h1>
+
+<a href="/add" class="btn">Add Employee</a>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Department</th>
+<th>Salary</th>
+<th>Action</th>
+</tr>
+
+{% for emp in employees %}
+
+<tr>
+<td>{{ emp[0] }}</td>
+<td>{{ emp[1] }}</td>
+<td>{{ emp[2] }}</td>
+<td>{{ emp[3] }}</td>
+<td>{{ emp[4] }}</td>
+
+<td>
+<a href="/edit/{{ emp[0] }}">Edit</a>
+
+<a href="/delete/{{ emp[0] }}"
+onclick="return confirm('Delete Employee?')">
+Delete
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

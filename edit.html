@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Employee</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="form-box">
+
+<h2>Edit Employee</h2>
+
+<form method="POST">
+
+<input type="text"
+name="name"
+value="{{ employee[1] }}"
+required>
+
+<input type="email"
+name="email"
+value="{{ employee[2] }}"
+required>
+
+<input type="text"
+name="department"
+value="{{ employee[3] }}"
+required>
+
+<input type="number"
+name="salary"
+value="{{ employee[4] }}"
+required>
+
+<button type="submit">
+Update Employee
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
